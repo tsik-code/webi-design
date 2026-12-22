@@ -1,4 +1,5 @@
 import { Link } from 'react-router'
+
 import { AccountButton } from '../../../features/auth/ui/AccountButton.jsx'
 import { SearchForm } from '../../../features/search/ui/SearchForm.jsx'
 import { IconMenu } from '../../../shared/ui/icons.jsx'

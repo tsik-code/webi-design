@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router'
-import { searchContact } from '../../../entities/video/api/webi.js'
+
 import { useTitle } from '../../../shared/lib/useTitle.js'
 import { ApiNotice } from '../../../shared/ui/ApiNotice.jsx'
 import { EmptyState } from '../../../shared/ui/EmptyState.jsx'
 import { ContactGrid } from '../../../widgets/feed/ui/ContactGrid.jsx'
+import { searchContact } from '../../../entities/video/api/webi.js'
 
 export function SearchPage() {
   const [params] = useSearchParams()

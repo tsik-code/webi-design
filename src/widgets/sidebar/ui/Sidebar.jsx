@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router'
+
 import { primaryNav } from '../../../shared/config/navigation.js'
 import { IconHistory, IconHome, IconLike } from '../../../shared/ui/icons.jsx'
 

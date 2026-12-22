@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+
 import { Header } from '../../header/ui/Header.jsx'
 import { Sidebar } from '../../sidebar/ui/Sidebar.jsx'
 
