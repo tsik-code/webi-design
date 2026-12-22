@@ -2,6 +2,7 @@ import { NavLink } from 'react-router'
 import { primaryNav } from '../../../shared/config/navigation.js'
 import { IconHistory, IconHome, IconLike } from '../../../shared/ui/icons.jsx'
 
+//Обнивить ../../shared/ui/icons.jsx
 const icons = {
   home: IconHome,
   history: IconHistory,
@@ -13,6 +14,8 @@ export function Sidebar({ onNavigate }) {
     <aside id="nav" className="sidebar" aria-label="Разделы">
       <nav className="nav">
         {primaryNav.map((item) => {
+
+          //Обнивить ../../shared/ui/icons.jsx
           const Icon = icons[item.icon]
           return (
             <NavLink

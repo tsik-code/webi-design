@@ -1,25 +1,38 @@
 import { createBrowserRouter } from 'react-router'
-import { HistoryPage } from '../../pages/history/ui/HistoryPage.jsx'
-import { HomePage } from '../../pages/home/ui/HomePage.jsx'
-import { LikedPage } from '../../pages/liked/ui/LikedPage.jsx'
-import { NotFoundPage, RouteError } from '../../pages/not-found/ui/NotFoundPage.jsx'
-import { SearchPage } from '../../pages/search/ui/SearchPage.jsx'
-import { WatchPage } from '../../pages/watch/ui/WatchPage.jsx'
+import { Profiler } from 'react'
 import { AppShell } from '../../widgets/shell/ui/AppShell.jsx'
 
-// Фронтенд сайта делится на два сектора:
-// 1. без регистрации и авторизации
-// 2. После регистрации и авторизации
-  // Ключевые различия:
-  //   1. Доступные маршруты: HomePage, SearchPage,
-  //   2. Доступные маршруты: ...
+import { HomePage } from '../../pages/home/ui/HomePage.jsx'
+import { SearchPage } from '../../pages/search/ui/SearchPage.jsx'
+
+import { NotFoundPage, RouteError } from '../../pages/not-found/ui/NotFoundPage.jsx'
+// Текущий комит индексирует 11 новых страниц
+
 export const router = createBrowserRouter([
   {
     path: '/',
     element: <AppShell />,
     children: [
+      // Статические страницы до и после регистрации(авторизации)
       { index: true, element: <HomePage />, errorElement: <RouteError /> },
       { path: 'results', element: <SearchPage />, errorElement: <RouteError /> },
+
+      // Пользовательские взаимодействия
+      { path: 'date', element: <DatePage/>, errorElement: <RouteError/>},
+      { path: 'anchat', element: <AnonimChatPage/>, errorElement: <RouteError/>},
+      { path: 'chats', element: <ChatsPage/>, errorElement: <RouteError/>},
+      { path: 'chat&{id:}', element: <ChatwithPage/>, errorElement: <RouteError/>},
+      { path: 'groups', element: <GroupsPage/>, errorElement: <RouteError/>},
+      { path: 'group&{id:}', element: <GroupwithPage/>, errorElement: <RouteError/>},
+      { path: 'chanels', element: <ChanelPage/>, errorElement: <RouteError/>},
+      { path: 'chanel&{id:}', element: <ChanelwithPage/>, errorElement: <RouteError/>},
+      { path: 'profile', element: <ProfilePage/>, errorElement: <RouteError/>},
+      { path: 'settings', element: <SettingsPage/>, errorElement: <RouteError/>},
+
+      // Страницы ИИ
+      { path: 'AI', element: <AIPage/>, errorElement: <RouteError/>},
+
+      // Страницы ошибок
       { path: '*', element: <NotFoundPage /> },
     ],
   },

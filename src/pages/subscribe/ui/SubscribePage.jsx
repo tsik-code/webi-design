@@ -12,7 +12,7 @@ export function LikedPage() {
       {liked.length ? (
         <ContactGrid contacts={liked} />
       ) : (
-        <EmptyState title="Пока пусто" text="На странице видео нажмите «Нравится»." />
+        <EmptyState title="Пока пусто" text="У вас нет подписок на каналы" />
       )}
     </div>
   )
